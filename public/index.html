@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>AI Chat</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+      <button id="newChatBtn">+ New Chat</button>
+      <div id="historyList"></div>
+    </div>
+
+    <!-- RIGHT CHAT AREA -->
+    <div class="container">
+
+      <div class="header">ZYROX AI</div>
+
+      <!-- ⭐ MODE SELECTOR (ADDED HERE) -->
+      <div class="modeBox">
+        <select id="modeSelect">
+          <option value="normal">Normal 🤖</option>
+          <option value="funny">Funny 😂</option>
+          <option value="teacher">Teacher 🧠</option>
+          <option value="pro">Pro 💼</option>
+          <option value="coder">Coder 💻</option>
+        </select>
+      </div>
+
+      <div id="chat"></div>
+
+
+      <div class="inputBox">
+
+        <!-- LEFT: FILE ONLY -->
+        <label class="fileBtn">
+          📁
+          <input type="file" id="fileInput" hidden>
+        </label>
+
+        <!-- CENTER INPUT -->
+        <input id="text" placeholder="Message..." />
+
+        <!-- RIGHT BUTTONS -->
+        <div class="rightBtns">
+          <button onclick="send()">⬆</button>
+          <button id="micBtn">🎤</button>
+          <button onclick="uploadFile()">📤</button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- VOICE OVERLAY -->
+    <div id="voiceOverlay" class="voice-overlay hidden">
+      <div class="voice-box">
+        <div class="pulse"></div>
+        <p>Listening...</p>
+        <button id="stopVoice">Stop</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
