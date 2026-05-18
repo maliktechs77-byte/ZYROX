@@ -369,3 +369,66 @@ function formatUltraProAI(text) {
 
   return t;
 }
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.querySelector(".sidebar");
+const overlay = document.getElementById("overlay");
+
+menuBtn.addEventListener("click", () => {
+  sidebar.classList.add("active");
+  overlay.classList.add("active");
+});
+
+overlay.addEventListener("click", () => {
+  sidebar.classList.remove("active");
+  overlay.classList.remove("active");
+});
+let isDragging = false;
+
+let offsetX, offsetY;
+
+menuBtn.addEventListener("touchstart", (e) => {
+
+  isDragging = true;
+
+  offsetX = e.touches[0].clientX - menuBtn.offsetLeft;
+  offsetY = e.touches[0].clientY - menuBtn.offsetTop;
+
+});
+
+document.addEventListener("touchmove", (e) => {
+
+  if (!isDragging) return;
+
+  let x = e.touches[0].clientX - offsetX;
+  let y = e.touches[0].clientY - offsetY;
+
+  // SCREEN LIMITS
+  const maxX = window.innerWidth - menuBtn.offsetWidth;
+  const maxY = window.innerHeight - menuBtn.offsetHeight;
+
+  x = Math.max(0, Math.min(x, maxX));
+  y = Math.max(0, Math.min(y, maxY));
+
+  menuBtn.style.left = x + "px";
+  menuBtn.style.top = y + "px";
+
+});
+
+document.addEventListener("touchend", () => {
+
+  isDragging = false;
+
+}); document.querySelectorAll(".historyItem").forEach(item => {
+
+  item.addEventListener("click", () => {
+
+    if (window.innerWidth <= 768) {
+
+      sidebar.classList.remove("active");
+      overlay.classList.remove("active");
+
+    }
+
+  });
+
+});
